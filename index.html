@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geetanjali Said Cake Shop | Heavenly Delights</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #fdf2f8;
+            --deep-pink: #db2777;
+            --gold: #d4af37;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fffafb;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .fancy {
+            font-family: 'Dancing Script', cursive;
+        }
+        .cake-card:hover .cake-img {
+            transform: scale(1.05);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--deep-pink);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="fancy text-3xl text-pink-600">Geetanjali Said</span>
+                    <span class="ml-2 text-sm font-light tracking-widest uppercase text-gray-500 hidden sm:block">Cake Shop</span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-700 uppercase tracking-wider">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#products" class="nav-link">Our Cakes</a>
+                    <a href="#weddings" class="nav-link">Weddings</a>
+                    <a href="#order" class="nav-link text-pink-600">Order Now</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <!-- Decorative Elements -->
+            <div class="absolute top-20 left-10 w-64 h-64 bg-pink-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-pulse"></div>
+            <div class="absolute bottom-20 right-10 w-72 h-72 bg-yellow-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-pulse"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4">
+            <span class="fancy text-2xl text-pink-500 block mb-2">Sweet moments, baked with love</span>
+            <h1 class="text-5xl md:text-7xl font-bold text-gray-800 mb-6">A Taste of <span class="text-pink-600">Elegance</span></h1>
+            <p class="max-w-2xl mx-auto text-gray-600 text-lg mb-8">Crafting bespoke cakes for life's most precious celebrations. From whimsical birthday treats to majestic wedding masterpieces.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#products" class="bg-pink-600 text-white px-8 py-4 rounded-full font-medium shadow-lg hover:bg-pink-700 transition duration-300 transform hover:-translate-y-1 text-center">Explore Collection</a>
+                <a href="#order" class="bg-white border-2 border-pink-200 text-pink-600 px-8 py-4 rounded-full font-medium hover:bg-pink-50 transition duration-300 text-center">Book a Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cake Varieties Section -->
+    <section id="products" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Signature Varieties</h2>
+                <p class="text-gray-500 max-w-xl mx-auto">Discover our handcrafted range of delights, designed to enchant both children and the young at heart.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Product 1 -->
+                <div class="cake-card group cursor-pointer">
+                    <div class="relative h-80 w-full overflow-hidden rounded-2xl bg-pink-50 flex items-center justify-center">
+                        <!-- Placeholder SVG for Cake -->
+                        <svg class="w-48 h-48 text-pink-200 cake-img transition duration-500" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,2C10.89,2 10,2.89 10,4C10,5.11 10.89,6 12,6C13.11,6 14,5.11 14,4C14,2.89 13.11,2 12,2M12,7C8.13,7 5,10.13 5,14V17C5,18.11 5.89,19 7,19H17C18.11,19 19,18.11 19,17V14C19,10.13 15.87,7 12,7M12,9C14.76,9 17,11.24 17,14V17H7V14C7,11.24 9.24,9 12,9M12,11C11.17,11 10.5,11.67 10.5,12.5C10.5,13.33 11.17,14 12,14C12.83,14 13.5,13.33 13.5,12.5C13.5,11.67 12.83,11 12,11Z" />
+                        </svg>
+                        <div class="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-xs font-bold text-pink-600 shadow-sm">KIDS FAVORITE</div>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-1">Whimsical Wonderland</h3>
+                        <p class="text-gray-500 text-sm mb-4">Pastel layers with edible glitter and chocolate butterflies.</p>
+                        <span class="text-pink-600 font-semibold">$45.00</span>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="cake-card group cursor-pointer">
+                    <div class="relative h-80 w-full overflow-hidden rounded-2xl bg-orange-50 flex items-center justify-center">
+                         <svg class="w-48 h-48 text-orange-200 cake-img transition duration-500" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,10C10.34,10 9,11.34 9,13V15H15V13C15,11.34 13.66,10 12,10M17,15V13C17,10.24 14.76,8 12,8C9.24,8 7,10.24 7,13V15H4V17C4,18.11 4.89,19 6,19H18C19.11,19 20,18.11 20,17V15H17Z" />
+                        </svg>
+                        <div class="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-xs font-bold text-orange-600 shadow-sm">BEST SELLER</div>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-1">Velvet Gold Dreams</h3>
+                        <p class="text-gray-500 text-sm mb-4">Red velvet layers with 24k gold leaf accents.</p>
+                        <span class="text-pink-600 font-semibold">$62.00</span>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="cake-card group cursor-pointer">
+                    <div class="relative h-80 w-full overflow-hidden rounded-2xl bg-purple-50 flex items-center justify-center">
+                        <svg class="w-48 h-48 text-purple-200 cake-img transition duration-500" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,2L1,12L12,22L23,12L12,2M12,4.83L19.17,12L12,19.17L4.83,12L12,4.83Z" />
+                        </svg>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-1">Berry Bloom Bliss</h3>
+                        <p class="text-gray-500 text-sm mb-4">Fresh berry infusion with vanilla bean cream.</p>
+                        <span class="text-pink-600 font-semibold">$55.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding Service Section -->
+    <section id="weddings" class="py-24 bg-pink-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2">
+                    <span class="fancy text-2xl text-pink-500 mb-4 block">Forever Begins Here</span>
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6 leading-tight">Exquisite Cakes for Your <span class="text-pink-600 italic">Wedding Day</span></h2>
+                    <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                        Your wedding cake is more than just a dessert; it's a centerpiece of your celebration. We specialize in multi-tiered masterpieces that reflect your unique love story, using only the finest ingredients and intricate hand-piped details.
+                    </p>
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-center text-gray-700">
+                            <span class="w-6 h-6 bg-pink-200 rounded-full flex items-center justify-center mr-3 text-pink-600">✓</span>
+                            Private Tasting Consultations
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="w-6 h-6 bg-pink-200 rounded-full flex items-center justify-center mr-3 text-pink-600">✓</span>
+                            Custom Structural Design
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <span class="w-6 h-6 bg-pink-200 rounded-full flex items-center justify-center mr-3 text-pink-600">✓</span>
+                            On-site Delivery & Setup
+                        </li>
+                    </ul>
+                    <a href="#order" class="inline-block bg-pink-600 text-white px-10 py-4 rounded-full font-bold shadow-xl hover:bg-pink-700 transition">Book Consultation</a>
+                </div>
+                <div class="lg:w-1/2 relative">
+                    <div class="w-full h-[500px] bg-white rounded-3xl shadow-2xl overflow-hidden border-8 border-white flex items-center justify-center">
+                         <!-- Visual representation of a tiered cake -->
+                         <div class="flex flex-col items-center">
+                            <div class="w-24 h-16 bg-pink-100 rounded-t-lg mb-1 border-b border-pink-200"></div>
+                            <div class="w-36 h-20 bg-pink-50 rounded-t-lg mb-1 border-b border-pink-100"></div>
+                            <div class="w-52 h-24 bg-pink-100 rounded-t-lg"></div>
+                            <div class="w-64 h-4 bg-gray-200 rounded-full mt-4"></div>
+                         </div>
+                    </div>
+                    <!-- Decorative Floating Element -->
+                    <div class="absolute -bottom-6 -left-6 glass p-6 rounded-2xl shadow-xl hidden md:block">
+                        <p class="fancy text-xl text-pink-600 italic">"The most beautiful cake I've ever seen!"</p>
+                        <p class="text-xs text-gray-500 mt-2 uppercase tracking-widest">- Sarah & James</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass p-8 md:p-12 rounded-[2rem] shadow-2xl border border-pink-100">
+                <div class="text-center mb-10">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-2">Place Your Order</h2>
+                    <p class="text-gray-500">Tell us about your dream cake and we'll bring it to life.</p>
+                </div>
+                
+                <form id="orderForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                            <input type="text" placeholder="Your Name" class="w-full px-5 py-4 rounded-xl border border-gray-200 focus:ring-2 focus:ring-pink-500 focus:border-transparent outline-none transition" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" placeholder="hello@example.com" class="w-full px-5 py-4 rounded-xl border border-gray-200 focus:ring-2 focus:ring-pink-500 focus:border-transparent outline-none transition" required>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Event Date</label>
+                            <input type="date" class="w-full px-5 py-4 rounded-xl border border-gray-200 focus:ring-2 focus:ring-pink-500 outline-none transition" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Type of Celebration</label>
+                            <select class="w-full px-5 py-4 rounded-xl border border-gray-200 focus:ring-2 focus:ring-pink-500 outline-none transition appearance-none bg-white">
+                                <option>Birthday Party</option>
+                                <option>Wedding Ceremony</option>
+                                <option>Baby Shower</option>
+                                <option>Anniversary</option>
+                                <option>Custom Event</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Cake Details & Flavors</label>
+                        <textarea rows="4" placeholder="Describe the theme, number of guests, and your favorite flavors..." class="w-full px-5 py-4 rounded-xl border border-gray-200 focus:ring-2 focus:ring-pink-500 outline-none transition"></textarea>
+                    </div>
+
+                    <div class="flex items-center">
+                        <input type="checkbox" id="delivery" class="h-5 w-5 text-pink-600 border-gray-300 rounded focus:ring-pink-500">
+                        <label for="delivery" class="ml-3 text-gray-600">Request delivery to venue</label>
+                    </div>
+
+                    <button type="submit" class="w-full bg-pink-600 text-white py-5 rounded-xl font-bold text-lg shadow-lg hover:bg-pink-700 transition transform active:scale-[0.98]">
+                        Send Order Inquiry
+                    </button>
+                </form>
+                <div id="successMessage" class="hidden mt-6 p-4 bg-green-50 text-green-700 rounded-xl text-center font-medium">
+                    Sweet! Your inquiry has been sent. We'll contact you within 24 hours.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 border-t border-gray-100 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <span class="fancy text-4xl text-pink-600 block mb-4">Geetanjali Said</span>
+                    <p class="text-gray-500 max-w-sm mb-6">Artisan bakers creating edible art for life's sweetest celebrations. Every crumb tells a story of passion and quality.</p>
+                    <div class="flex space-x-4">
+                        <!-- Social Icons -->
+                        <a href="#" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-pink-400 hover:text-pink-600 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-pink-400 hover:text-pink-600 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-6">Quick Links</h4>
+                    <ul class="space-y-4 text-gray-500 text-sm">
+                        <li><a href="#products" class="hover:text-pink-600 transition">Our Menu</a></li>
+                        <li><a href="#weddings" class="hover:text-pink-600 transition">Wedding Gallery</a></li>
+                        <li><a href="#order" class="hover:text-pink-600 transition">Custom Orders</a></li>
+                        <li><a href="#" class="hover:text-pink-600 transition">Store Locations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-6">Store Hours</h4>
+                    <ul class="space-y-4 text-gray-500 text-sm">
+                        <li class="flex justify-between"><span>Mon - Fri</span> <span>09:00 - 19:00</span></li>
+                        <li class="flex justify-between"><span>Saturday</span> <span>10:00 - 18:00</span></li>
+                        <li class="flex justify-between text-pink-600 font-medium"><span>Sunday</span> <span>Closed</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-100 pt-8 text-center text-gray-400 text-xs">
+                <p>&copy; 2024 Geetanjali Said Cake Shop. All rights reserved. Designed with love.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form Handling
+        const form = document.getElementById('orderForm');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            form.classList.add('opacity-50', 'pointer-events-none');
+            
+            // Simulating API call
+            setTimeout(() => {
+                form.reset();
+                form.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+            }, 1500);
+        });
+
+        // Simple smooth scroll highlighting could be added here
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-1');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.remove('py-1');
+            }
+        });
+
+        // Mobile Menu Toggle (Mockup)
+        const mobileBtn = document.getElementById('mobile-menu-button');
+        mobileBtn.addEventListener('click', () => {
+            console.log('Mobile menu toggled');
+            // Logic for mobile navigation overlay would go here
+        });
+    </script>
+</body>
+</html>
